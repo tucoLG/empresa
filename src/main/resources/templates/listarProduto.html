@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listar Produtos</title>
+
+    <style>
+    table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+    }
+    </style>
+
+</head>
+<body>
+
+<h2>Lista de Produtos</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Empresa</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="prod : ${dadosProdutos}">
+            <td th:text="${prod.id_produto}"></td>
+            <td th:text="${prod.nome_produto}"></td>
+            <td th:text="${prod.preco_produto}"></td>
+            <td th:text="${prod.empresa_id.nome}"></td>
+            <td>
+                <a th:href="@{/produtoCTR/editarProduto/{id}(id=${prod.id_produto})}">Editar</a>
+
+                <a th:href="@{'/produtoCTR/deletarProduto/'+${prod.id_produto}}"
+                onclick="return confirm('Deseja realmente excluir este Produto?')">Excluir</a>
+            </td>
+            
+        </tr>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+<a th:href="@{/produtoCTR/formCadastro}">Cadastrar Novo Produto</a>
+
+</body>
+</html>
