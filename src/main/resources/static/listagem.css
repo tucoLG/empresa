@@ -1,0 +1,163 @@
+/* =========================================================
+   LISTAGEM.CSS
+   Interface inspirada em marketplaces modernos
+   Foco: leitura rápida, ações claras e responsividade
+   ========================================================= */
+
+:root {
+    --ml-yellow: #ffe600;
+    --ml-blue: #3483fa;
+    --ml-blue-hover: #296dcc;
+    --text: #333333;
+    --muted: #666666;
+    --border: #e5e5e5;
+    --background: #f5f5f5;
+    --card: #ffffff;
+    --danger: #d32f2f;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 36px 20px 50px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3 {
+    max-width: 1200px;
+    margin: 0 auto 22px;
+    color: #222;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* Tabela */
+table {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    border: 0 !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    overflow: hidden;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+thead {
+    background: #fafafa;
+}
+
+th {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border) !important;
+    color: #555;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+tbody tr {
+    transition: background .15s ease;
+}
+
+tbody tr:hover {
+    background: #fafcff;
+}
+
+/* Ações */
+td a {
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 7px 11px;
+    border-radius: 5px;
+    color: var(--ml-blue);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+td a:hover {
+    background: #eef5ff;
+    text-decoration: underline;
+}
+
+td a[href*="excluir"],
+td a[href*="deletar"] {
+    color: var(--danger);
+}
+
+td a[href*="excluir"]:hover,
+td a[href*="deletar"]:hover {
+    background: #fff1f1;
+}
+
+/* Botão/link de cadastro */
+body > a:last-of-type {
+    display: block;
+    width: fit-content;
+    margin: 22px auto 0;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background: var(--ml-blue);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .2s ease;
+}
+
+body > a:last-of-type:hover {
+    background: var(--ml-blue-hover);
+}
+
+/* Esconde quebras antigas usadas apenas para espaçamento */
+body > br {
+    display: none;
+}
+
+/* Melhor leitura em telas pequenas */
+@media (max-width: 800px) {
+    body {
+        padding: 24px 12px 40px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 12px 13px;
+    }
+}
